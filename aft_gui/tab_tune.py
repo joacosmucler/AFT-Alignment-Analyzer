@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import numpy as np
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
+from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
                              QSpinBox, QDoubleSpinBox, QSlider, QPushButton,
                              QComboBox, QLabel, QGroupBox, QCheckBox, QSplitter)
 
@@ -59,8 +59,8 @@ class Viewer(QWidget):
 
 
 class TuneTab(QWidget):
-    proceed = pyqtSignal()
-    status = pyqtSignal(str)
+    proceed = Signal()
+    status = Signal(str)
 
     def __init__(self, project: Project):
         super().__init__()

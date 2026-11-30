@@ -12,8 +12,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pyqtgraph as pg
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
                              QSpinBox, QPushButton, QComboBox, QLabel, QGroupBox,
                              QListWidget, QListWidgetItem, QProgressBar, QFileDialog)
 from scipy.ndimage import generic_filter
@@ -42,8 +42,8 @@ GUIDE = (
 
 
 class SweepTab(QWidget):
-    status = pyqtSignal(str)
-    apply_params = pyqtSignal()
+    status = Signal(str)
+    apply_params = Signal()
 
     def __init__(self, project: Project):
         super().__init__()

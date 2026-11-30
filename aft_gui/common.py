@@ -8,8 +8,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import pyqtgraph as pg
-from PyQt6.QtCore import QObject, QThread, pyqtSignal, Qt
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QComboBox,
+from PySide6.QtCore import QObject, QThread, Signal, Qt
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QComboBox,
                              QLabel, QSlider, QCheckBox)
 
 from .core import AFTParams, AFTResult
@@ -42,9 +42,9 @@ class ImageEntry:
 
 
 class Project(QObject):
-    entries_changed = pyqtSignal()
-    params_changed = pyqtSignal()
-    results_changed = pyqtSignal()
+    entries_changed = Signal()
+    params_changed = Signal()
+    results_changed = Signal()
 
     def __init__(self):
         super().__init__()
@@ -108,10 +108,10 @@ class Project(QObject):
 class Worker(QThread):
     """Runs fn(worker) in a thread. fn may call worker.emit_progress /
     worker.emit_partial and check worker.cancelled."""
-    done = pyqtSignal(object)
-    failed = pyqtSignal(str)
-    progress = pyqtSignal(int, int)
-    partial = pyqtSignal(object)
+    done = Signal(object)
+    failed = Signal(str)
+    progress = Signal(int, int)
+    partial = Signal(object)
 
     def __init__(self, fn, parent=None):
         super().__init__(parent)

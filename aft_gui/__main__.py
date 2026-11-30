@@ -30,7 +30,7 @@ def main():
         i = sys.argv.index("--selftest")
         sys.exit(selftest(sys.argv[i + 1:]))
 
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication
     from aft_gui.app import MainWindow
 
     app = QApplication(sys.argv)

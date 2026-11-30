@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import os
 
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton,
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton,
                              QTableWidget, QTableWidgetItem, QHeaderView,
                              QFileDialog, QComboBox, QLabel, QLineEdit,
                              QSplitter, QGroupBox, QAbstractItemView, QMessageBox)
@@ -17,8 +17,8 @@ COLS = ["Use", "File", "Condition", "Replicate", "Folder"]
 
 
 class DataTab(QWidget):
-    proceed = pyqtSignal()
-    status = pyqtSignal(str)
+    proceed = Signal()
+    status = Signal(str)
 
     def __init__(self, project: Project):
         super().__init__()

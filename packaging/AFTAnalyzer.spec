@@ -24,9 +24,10 @@ MAC = sys.platform == "darwin"
 datas = [(os.path.join(ROOT, "aft_gui", "icon.png"), "aft_gui")]
 hiddenimports = (["matplotlib.backends.backend_qtagg", "skimage.filters", "scipy.ndimage"]
                  + collect_submodules("aicspylibczi"))
-excludes = ["PyQt5", "PySide2", "PySide6", "tkinter", "pytest", "IPython", "jupyter",
-            "notebook", "sphinx", "PyQt6.QtWebEngineCore", "PyQt6.QtBluetooth",
-            "PyQt6.QtQuick", "PyQt6.QtQml", "PyQt6.Qt3DCore", "PyQt6.QtMultimedia"]
+# PySide6 only: PyQt6's Windows .pyd files are unsigned and Smart App Control blocks them.
+excludes = ["PyQt5", "PyQt6", "PySide2", "tkinter", "pytest", "IPython", "jupyter",
+            "notebook", "sphinx", "PySide6.QtWebEngineCore", "PySide6.QtBluetooth",
+            "PySide6.QtQuick", "PySide6.QtQml", "PySide6.Qt3DCore", "PySide6.QtMultimedia"]
 
 a = Analysis(
     [os.path.join(ROOT, "aft_gui", "__main__.py")],

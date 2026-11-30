@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton,
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton,
                              QTableWidget, QTableWidgetItem, QHeaderView, QComboBox,
                              QLabel, QSplitter, QProgressBar, QFileDialog, QCheckBox,
                              QTabWidget, QAbstractItemView, QTextEdit, QLineEdit)
@@ -48,7 +48,7 @@ def stats_text(groups: dict[str, np.ndarray]) -> str:
 
 
 class ResultsTab(QWidget):
-    status = pyqtSignal(str)
+    status = Signal(str)
 
     def __init__(self, project: Project):
         super().__init__()

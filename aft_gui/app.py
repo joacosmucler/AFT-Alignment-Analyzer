@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import os
 
-from PyQt6.QtCore import QSettings
-from PyQt6.QtGui import QFont, QIcon, QKeySequence, QShortcut
-from PyQt6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QFrame,
+from PySide6.QtCore import QSettings
+from PySide6.QtGui import QFont, QIcon, QKeySequence, QShortcut
+from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QFrame,
                              QLabel, QPushButton, QTabWidget, QStatusBar, QFileDialog,
                              QMessageBox)
 
