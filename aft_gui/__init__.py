@@ -1,7 +1,7 @@
 """AFT Alignment Analyzer — GUI for Alignment by Fourier Transform (OakesLab)."""
 import os
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 
 # Use PySide6 even when PyQt6 is also installed: pyqtgraph and matplotlib pick
 # their Qt binding from these. PySide6's Windows binaries are signed by The Qt

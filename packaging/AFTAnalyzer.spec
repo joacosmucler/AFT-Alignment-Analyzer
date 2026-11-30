@@ -57,7 +57,7 @@ if MAC:
         bundle_identifier="org.aftgui.analyzer",
         info_plist={
             "CFBundleDisplayName": "AFT Alignment Analyzer",
-            "CFBundleShortVersionString": "0.2.0",
+            "CFBundleShortVersionString": "0.2.2",
             "NSHighResolutionCapable": True,
         },
     )
